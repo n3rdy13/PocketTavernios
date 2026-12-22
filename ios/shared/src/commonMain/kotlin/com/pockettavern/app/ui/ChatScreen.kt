@@ -26,14 +26,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -196,7 +192,7 @@ fun ChatScreen(onBack: () -> Unit, go: (String) -> Unit) {
                     Modifier.padding(bottom = 4.dp).size(48.dp),
                     enabled = s.generating || (input.isNotBlank() && !s.loading),
                 ) {
-                    if (s.generating) Icon(Icons.Filled.Stop, "Stop") else Icon(Icons.AutoMirrored.Filled.Send, "Send")
+                    if (s.generating) Icon(AppIcons.Stop, "Stop") else Icon(Icons.AutoMirrored.Filled.Send, "Send")
                 }
             }
         }
@@ -300,9 +296,9 @@ private fun MessageItem(
             }
         }
         if (!m.isUser) Row(verticalAlignment = Alignment.CenterVertically) {
-            TinyButton(if (speaking) Icons.Filled.Stop else Icons.AutoMirrored.Filled.VolumeUp, if (speaking) "Stop reading" else "Read aloud", if (speaking) PT.Orange else PT.TextDim) { chat.speak(m) }
-            TinyButton(Icons.Filled.TextFields, "Select text", onClick = select)
-            TinyButton(Icons.Filled.MoreHoriz, "Message options") { menu = true }
+            TinyButton(if (speaking) AppIcons.Stop else AppIcons.VolumeUp, if (speaking) "Stop reading" else "Read aloud", if (speaking) PT.Orange else PT.TextDim) { chat.speak(m) }
+            TinyButton(AppIcons.TextFields, "Select text", onClick = select)
+            TinyButton(AppIcons.MoreHoriz, "Message options") { menu = true }
             if (isLast && m.swipes.size > 1 && !busy) {
                 Spacer(Modifier.weight(1f))
                 TinyButton(Icons.AutoMirrored.Filled.KeyboardArrowLeft, "Previous version", enabled = m.swipeIndex > 0) { chat.swipe(m.id, -1) }

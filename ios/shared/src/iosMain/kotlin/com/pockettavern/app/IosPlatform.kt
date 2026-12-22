@@ -94,7 +94,6 @@ import platform.UIKit.navigationItem
 import platform.UIKit.popoverPresentationController
 import platform.UIKit.presentationController
 import platform.UIKit.sheetPresentationController
-import platform.UIKit.systemBackgroundColor
 import platform.UniformTypeIdentifiers.UTTypeItem
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
@@ -288,6 +287,7 @@ class IosPlatform : Platform {
         page.navigationItem.title = title
         val nav = UINavigationController(rootViewController = page)
         nav.overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        nav.view.backgroundColor = sheetColor
         nav.sheetPresentationController?.apply {
             detents = listOf(UISheetPresentationControllerDetent.mediumDetent(), UISheetPresentationControllerDetent.largeDetent())
             prefersGrabberVisible = true
@@ -303,6 +303,9 @@ class IosPlatform : Platform {
     }
 }
 
+// Solid, because newer iOS versions make half-height sheets see-through.
+private val sheetColor = UIColor(red = 0.07, green = 0.07, blue = 0.10, alpha = 1.0)
+
 private class SelectTextController(private val text: String) : UIViewController(nibName = null, bundle = null) {
     private val textView = UITextView()
 
@@ -312,7 +315,7 @@ private class SelectTextController(private val text: String) : UIViewController(
         textView.setSelectable(true)
         textView.font = UIFont.preferredFontForTextStyle(UIFontTextStyleBody)
         textView.adjustsFontForContentSizeCategory = true
-        textView.backgroundColor = UIColor.systemBackgroundColor
+        textView.backgroundColor = sheetColor
         textView.textColor = UIColor.labelColor
         textView.textContainerInset = platform.UIKit.UIEdgeInsetsMake(16.0, 12.0, 32.0, 12.0)
         view = textView

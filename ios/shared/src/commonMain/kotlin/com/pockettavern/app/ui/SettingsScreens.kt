@@ -140,7 +140,7 @@ fun ConnectionScreen(onBack: () -> Unit) {
             "Model", s.connection.model, { m -> app.settings.update { x -> x.withConnection { it.copy(model = m) } } },
             keyboard = KeyboardType.Ascii, help = if (models.isNullOrEmpty()) "Tap Connect to choose from a list." else null,
         )
-        if (!models.isNullOrEmpty()) OutlinedButton({ choosing = true }) { Text("Choose from ${models!!.size} models") }
+        if (models.orEmpty().size > 1) OutlinedButton({ choosing = true }) { Text("Choose from ${models!!.size} models") }
 
         if (p.textCompletion) TemplatePicker(s)
         ToggleRow("Show the AI's thinking", "For models that reason before replying. You can open it above each reply.", s.showThoughts) { v ->

@@ -34,7 +34,7 @@ kotlin {
             implementation("org.jetbrains.compose.foundation:foundation:1.12.2")
             implementation("org.jetbrains.compose.ui:ui:1.12.2")
             implementation("org.jetbrains.compose.material3:material3:1.9.0")
-            implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
+            implementation("org.jetbrains.compose.material:material-icons-core:1.7.3")
             implementation("org.jetbrains.compose.components:components-resources:1.12.2")
             implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.2")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")

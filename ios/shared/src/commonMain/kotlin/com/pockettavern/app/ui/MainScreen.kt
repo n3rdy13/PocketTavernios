@@ -21,17 +21,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Terminal
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -86,8 +78,8 @@ fun MainScreen(go: (String) -> Unit) {
         bottomBar = {
             NavigationBar(containerColor = PT.Surface) {
                 listOf(
-                    "Characters" to Icons.Filled.People,
-                    "Chats" to Icons.Filled.Forum,
+                    "Characters" to AppIcons.People,
+                    "Chats" to AppIcons.Forum,
                     "Settings" to Icons.Filled.Settings,
                 ).forEachIndexed { i, (label, icon) ->
                     NavigationBarItem(tab == i, { tab = i }, { Icon(icon, null) }, label = { Text(label) },
@@ -195,10 +187,11 @@ private fun CharactersTab(modifier: Modifier, go: (String) -> Unit) {
                                         Text(c.name, Modifier.weight(1f, fill = false), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         if (c.hasCharacterBook) {
                                             Spacer(Modifier.width(6.dp))
-                                            Icon(Icons.AutoMirrored.Filled.MenuBook, "Has a lorebook", Modifier.size(16.dp), tint = PT.Orange)
+                                            Icon(AppIcons.MenuBook, "Has a lorebook", Modifier.size(16.dp), tint = PT.Orange)
                                         }
                                     }
-                                    val about = c.creatorNotes.ifBlank { c.description }.replace(Regex("<[^>]*>|\\s+"), " ").trim()
+                                    val about = c.creatorNotes.ifBlank { c.description }.take(1000).replace(Regex("<[^>]*>|\\s+"), " ")
+                                        .replace("{{char}}", c.name, true).replace("{{user}}", "you", true).trim()
                                     if (about.isNotEmpty()) Text(
                                         about.take(200), color = PT.TextDim, maxLines = 2, overflow = TextOverflow.Ellipsis,
                                         style = MaterialTheme.typography.bodyMedium,
@@ -287,12 +280,12 @@ private fun SettingsTab(modifier: Modifier, go: (String) -> Unit) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
             item {
                 val model = s.connection.model
-                SettingRow(Icons.Filled.Cloud, "AI connection", s.provider.label + if (model.isBlank()) "" else " · $model") { go(Route.CONNECTION) }
-                SettingRow(Icons.Filled.Tune, "Reply settings", "Length, creativity, memory size, instructions") { go(Route.GENERATION) }
+                SettingRow(AppIcons.Cloud, "AI connection", s.provider.label + if (model.isBlank()) "" else " · $model") { go(Route.CONNECTION) }
+                SettingRow(AppIcons.Tune, "Reply settings", "Length, creativity, memory size, instructions") { go(Route.GENERATION) }
                 SettingRow(Icons.Filled.Person, "Your persona", s.personaName.ifBlank { "User" }) { go(Route.PERSONA) }
-                SettingRow(Icons.AutoMirrored.Filled.VolumeUp, "Read aloud", if (s.autoRead) "Reads new replies automatically" else "Speed and what gets read") { go(Route.SPEECH) }
-                SettingRow(Icons.Filled.Backup, "Backup and restore", "Save your characters and chats to a file") { go(Route.BACKUP) }
-                SettingRow(Icons.Filled.Terminal, "Debug log", "For tracking down problems") { go(Route.LOG) }
+                SettingRow(AppIcons.VolumeUp, "Read aloud", if (s.autoRead) "Reads new replies automatically" else "Speed and what gets read") { go(Route.SPEECH) }
+                SettingRow(AppIcons.Backup, "Backup and restore", "Save your characters and chats to a file") { go(Route.BACKUP) }
+                SettingRow(AppIcons.Terminal, "Debug log", "For tracking down problems") { go(Route.LOG) }
                 Hint(
                     "Unofficial iPhone port of PocketTavern by starkka15. Not for commercial use.",
                     Modifier.fillMaxWidth().padding(24.dp),
