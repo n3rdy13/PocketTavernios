@@ -15,7 +15,7 @@ permissions:
 jobs:
   ipa:
     name: Build unsigned IPA
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     defaults: { run: { working-directory: ios } }
     steps:
@@ -26,7 +26,10 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
       - run: brew install xcodegen
-      - run: xcodebuild -version
+      - name: Use the newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
       - name: Tests
         run: ./gradlew :shared:jvmTest --console=plain
       - name: Build
