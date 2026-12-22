@@ -1,0 +1,284 @@
+{
+ "Adventure": {
+  "wrap": true
+ },
+ "Alpaca-Single-Turn": {
+  "first_output_sequence": "<START OF CHAT>",
+  "last_output_sequence": "\n### Response:",
+  "wrap": true
+ },
+ "Alpaca": {
+  "input_sequence": "### Instruction:",
+  "input_suffix": "\n\n",
+  "output_sequence": "### Response:",
+  "output_suffix": "\n\n",
+  "system_sequence": "### Input:",
+  "system_suffix": "\n\n",
+  "wrap": true
+ },
+ "ChatML-Names": {
+  "input_sequence": "<|im_start|>{{name}}",
+  "input_suffix": "<|im_end|>\n",
+  "output_sequence": "<|im_start|>{{name}}",
+  "output_suffix": "<|im_end|>\n",
+  "system_sequence": "<|im_start|>system",
+  "system_suffix": "<|im_end|>\n",
+  "stop_sequence": "<|im_end|>",
+  "wrap": true
+ },
+ "ChatML": {
+  "input_sequence": "<|im_start|>user",
+  "input_suffix": "<|im_end|>\n",
+  "output_sequence": "<|im_start|>assistant",
+  "output_suffix": "<|im_end|>\n",
+  "system_sequence": "<|im_start|>system",
+  "system_suffix": "<|im_end|>\n",
+  "stop_sequence": "<|im_end|>",
+  "wrap": true
+ },
+ "Command R": {
+  "input_sequence": "<|START_OF_TURN_TOKEN|><|USER_TOKEN|>",
+  "input_suffix": "<|END_OF_TURN_TOKEN|>",
+  "output_sequence": "<|START_OF_TURN_TOKEN|><|CHATBOT_TOKEN|>",
+  "output_suffix": "<|END_OF_TURN_TOKEN|>",
+  "system_sequence": "<|START_OF_TURN_TOKEN|><|SYSTEM_TOKEN|>",
+  "system_suffix": "<|END_OF_TURN_TOKEN|>",
+  "stop_sequence": "<|END_OF_TURN_TOKEN|>",
+  "wrap": false
+ },
+ "DeepSeek-V2.5": {
+  "input_sequence": "<｜User｜>",
+  "output_sequence": "<｜Assistant｜>",
+  "output_suffix": "<｜end▁of▁sentence｜>",
+  "wrap": false
+ },
+ "Dots1": {
+  "input_sequence": "<|userprompt|>",
+  "input_suffix": "<|endofuserprompt|>\n",
+  "output_sequence": "<|response|>",
+  "output_suffix": "<|endofresponse|>\n",
+  "system_sequence": "<|system|>",
+  "system_suffix": "<|endofsystem|>\n",
+  "stop_sequence": "<|endofresponse|>",
+  "wrap": true
+ },
+ "GLM-4": {
+  "input_sequence": "<|user|>\n",
+  "output_sequence": "<|assistant|>\n",
+  "wrap": false
+ },
+ "Gemma 2": {
+  "input_sequence": "<start_of_turn>user",
+  "input_suffix": "<end_of_turn>\n",
+  "output_sequence": "<start_of_turn>model",
+  "output_suffix": "<end_of_turn>\n",
+  "system_sequence": "<start_of_turn>system",
+  "system_suffix": "<end_of_turn>\n",
+  "stop_sequence": "<end_of_turn>",
+  "wrap": true
+ },
+ "Koala": {
+  "input_sequence": "USER: ",
+  "input_suffix": " ",
+  "output_sequence": "GPT: ",
+  "output_suffix": "</s>",
+  "wrap": false
+ },
+ "KoboldAI": {
+  "input_sequence": "{{[INPUT]}}",
+  "input_suffix": "{{[INPUT_END]}}",
+  "output_sequence": "{{[OUPUT]}}",
+  "output_suffix": "{{[OUTPUT_END]}}",
+  "system_sequence": "{{[SYSTEM]}}",
+  "system_suffix": "{{[SYSTEM_END]}}",
+  "wrap": false
+ },
+ "Libra-32B": {
+  "last_output_sequence": "\n### Response:",
+  "wrap": true
+ },
+ "Lightning 1.1": {
+  "input_sequence": "### Instruction:",
+  "input_suffix": "\n\n",
+  "output_sequence": "### Response:",
+  "output_suffix": "\n\n",
+  "last_output_sequence": "### Response: (length = unlimited)",
+  "wrap": true
+ },
+ "Llama 2 Chat": {
+  "input_sequence": "[INST] ",
+  "input_suffix": " [/INST]\n",
+  "output_suffix": "\n",
+  "wrap": false
+ },
+ "Llama 3 Instruct": {
+  "input_sequence": "<|start_header_id|>user<|end_header_id|>\n\n",
+  "input_suffix": "<|eot_id|>",
+  "output_sequence": "<|start_header_id|>assistant<|end_header_id|>\n\n",
+  "output_suffix": "<|eot_id|>",
+  "system_sequence": "<|start_header_id|>system<|end_header_id|>\n\n",
+  "system_suffix": "<|eot_id|>",
+  "stop_sequence": "<|eot_id|>",
+  "wrap": false
+ },
+ "Llama 4 Instruct": {
+  "input_sequence": "<|header_start|>user<|header_end|>\n\n",
+  "input_suffix": "<|eot|>",
+  "output_sequence": "<|header_start|>assistant<|header_end|>\n\n",
+  "output_suffix": "<|eot|>",
+  "system_sequence": "<|header_start|>system<|header_end|>\n\n",
+  "system_suffix": "<|eot|>",
+  "stop_sequence": "<|eot|>",
+  "wrap": false
+ },
+ "Llama-3-Instruct-Names": {
+  "input_sequence": "<|start_header_id|>{{name}}<|end_header_id|>\n\n",
+  "input_suffix": "<|eot_id|>",
+  "output_sequence": "<|start_header_id|>{{name}}<|end_header_id|>\n\n",
+  "output_suffix": "<|eot_id|>",
+  "system_sequence": "<|start_header_id|>system<|end_header_id|>\n\n",
+  "system_suffix": "<|eot_id|>",
+  "stop_sequence": "<|eot_id|>",
+  "wrap": false
+ },
+ "Metharme": {
+  "input_sequence": "<|user|>",
+  "output_sequence": "<|model|>",
+  "stop_sequence": "</s>",
+  "wrap": false
+ },
+ "Mistral V1": {
+  "input_sequence": " [INST] ",
+  "output_sequence": " [/INST] ",
+  "output_suffix": "</s>",
+  "last_output_sequence": " [/INST]",
+  "wrap": false
+ },
+ "Mistral V2 & V3": {
+  "input_sequence": "[INST] ",
+  "output_sequence": "[/INST] ",
+  "output_suffix": "</s>",
+  "last_output_sequence": "[/INST]",
+  "wrap": false
+ },
+ "Mistral V3-Tekken": {
+  "input_sequence": "[INST]",
+  "output_sequence": "[/INST]",
+  "output_suffix": "</s>",
+  "wrap": false
+ },
+ "Mistral V7-Tekken": {
+  "input_sequence": "[INST]",
+  "input_suffix": "[/INST]",
+  "output_suffix": "</s>",
+  "system_sequence": "[SYSTEM_PROMPT]",
+  "system_suffix": "[/SYSTEM_PROMPT]",
+  "stop_sequence": "</s>",
+  "wrap": false
+ },
+ "Mistral V7": {
+  "input_sequence": "[INST] ",
+  "input_suffix": "[/INST]",
+  "output_sequence": " ",
+  "output_suffix": "</s>",
+  "system_sequence": "[SYSTEM_PROMPT] ",
+  "system_suffix": "[/SYSTEM_PROMPT]",
+  "stop_sequence": "</s>",
+  "wrap": false
+ },
+ "Moonshot AI": {
+  "input_sequence": "<|im_user|>user<|im_middle|>",
+  "input_suffix": "<|im_end|>",
+  "output_sequence": "<|im_assistant|>assistant<|im_middle|>",
+  "output_suffix": "<|im_end|>",
+  "system_sequence": "<|im_system|>system<|im_middle|>",
+  "system_suffix": "<|im_end|>",
+  "stop_sequence": "<|im_end|>",
+  "wrap": false
+ },
+ "OpenAI Harmony (Thinking)": {
+  "input_sequence": "<|start|>user<|message|>",
+  "input_suffix": "<|end|>",
+  "output_sequence": "<|start|>assistant<|channel|>final<|message|>",
+  "output_suffix": "<|end|>",
+  "last_output_sequence": "{{noop}}",
+  "system_sequence": "<|start|>developer<|message|>",
+  "system_suffix": "<|end|>",
+  "wrap": false
+ },
+ "OpenAI Harmony": {
+  "input_sequence": "<|start|>user<|message|>",
+  "input_suffix": "<|end|>",
+  "output_sequence": "<|start|>assistant<|channel|>final<|message|>",
+  "output_suffix": "<|end|>",
+  "system_sequence": "<|start|>developer<|message|>",
+  "system_suffix": "<|end|>",
+  "wrap": false
+ },
+ "OpenOrca-OpenChat": {
+  "input_sequence": "\nUser: ",
+  "input_suffix": "<|end_of_turn|>",
+  "output_sequence": "\nAssistant: ",
+  "output_suffix": "<|end_of_turn|>",
+  "wrap": false
+ },
+ "Phi": {
+  "input_sequence": "<|user|>\n",
+  "input_suffix": "<|end|>\n",
+  "output_sequence": "<|assistant|>\n",
+  "output_suffix": "<|end|>\n",
+  "system_sequence": "<|system|>\n",
+  "system_suffix": "<|end|>\n",
+  "stop_sequence": "<|end|>",
+  "wrap": false
+ },
+ "Story": {
+  "wrap": true
+ },
+ "Synthia": {
+  "input_sequence": "USER: ",
+  "input_suffix": "\n",
+  "output_sequence": "ASSISTANT: ",
+  "output_suffix": "\n",
+  "system_sequence": "SYSTEM: ",
+  "system_suffix": "\n",
+  "wrap": false
+ },
+ "Tulu": {
+  "input_sequence": "<|user|>\n",
+  "input_suffix": "\n",
+  "output_sequence": "<|assistant|>\n",
+  "output_suffix": "<|end_of_text|>\n",
+  "system_sequence": "<|system|>\n",
+  "system_suffix": "\n",
+  "stop_sequence": "<|end_of_text|>",
+  "wrap": false
+ },
+ "Vicuna 1.0": {
+  "input_sequence": "### Human:",
+  "output_sequence": "### Assistant:",
+  "wrap": true
+ },
+ "Vicuna 1.1": {
+  "input_sequence": "\nUSER: ",
+  "output_sequence": "\nASSISTANT: ",
+  "output_suffix": "</s>",
+  "wrap": false
+ },
+ "WizardLM-13B": {
+  "input_sequence": "USER: ",
+  "output_sequence": "ASSISTANT: ",
+  "wrap": true
+ },
+ "WizardLM": {
+  "output_sequence": "### Response:",
+  "output_suffix": "</s>",
+  "wrap": true
+ },
+ "simple-proxy-for-tavern": {
+  "input_sequence": "### Instruction:\n#### {{name}}:",
+  "output_sequence": "### Response:\n#### {{name}}:",
+  "last_output_sequence": "### Response (2 paragraphs, engaging, natural, authentic, descriptive, creative):\n#### {{name}}:",
+  "wrap": true
+ }
+}

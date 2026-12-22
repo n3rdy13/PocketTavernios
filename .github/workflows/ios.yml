@@ -1,0 +1,95 @@
+name: iPhone app
+
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - run: brew install xcodegen
+      - run: xcodebuild -version
+      - name: Tests
+        run: ./gradlew :shared:jvmTest --console=plain
+      - name: Build
+        run: |
+          (cd iosApp && xcodegen generate)
+          set -o pipefail
+          xcodebuild -project iosApp/PocketTavern.xcodeproj -scheme PocketTavern -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/xcode \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} build 2>&1 | tee build.log | grep -vE '^\s+(cd|export|/Applications|builtin)' | tail -150
+      - name: Check and package
+        run: |
+          APP=build/xcode/Build/Products/Release-iphoneos/PocketTavern.app
+          find "$APP" -type f | head -50
+          find "$APP" -name instruct.json | grep -q . || { echo "::error::bundled resources are missing"; exit 1; }
+          lipo -info "$APP/PocketTavern"
+          mkdir Payload && cp -R "$APP" Payload/ && zip -qr PocketTavern-unsigned.ipa Payload && ls -la *.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: PocketTavern-unsigned, path: ios/PocketTavern-unsigned.ipa }
+
+  simulator:
+    name: Try it in the iPhone simulator
+    runs-on: macos-15
+    timeout-minutes: 75
+    defaults: { run: { working-directory: ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('ios/build.gradle.kts') }}" }
+      - run: brew install xcodegen
+      - name: Start simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          found = [d for k, v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if d['name'].startswith('iPhone 1') and 'Pro' in d['name']]
+          print(found[-1]['udid'])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+      - name: Build
+        run: |
+          (cd iosApp && xcodegen generate)
+          set -o pipefail
+          xcodebuild -project iosApp/PocketTavern.xcodeproj -scheme UITests -destination "id=$UDID" \
+            -derivedDataPath build/xcode CODE_SIGN_IDENTITY=- build-for-testing 2>&1 | grep -vE '^\s+(cd|export|/Applications|builtin)' | tail -80
+      - name: Kotlin tests on iOS
+        run: ./gradlew :shared:iosSimulatorArm64Test --console=plain
+      - name: Use the app
+        run: |
+          python3 ci/fake_server.py &
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/xcode/Build/Products/Debug-iphonesimulator/PocketTavern.app
+          python3 ci/fixtures.py "$(xcrun simctl get_app_container "$UDID" com.n3rdy13.pockettavern data)"
+          mkdir -p "$PWD/shots"
+          TEST_RUNNER_SHOTS="$PWD/shots" xcodebuild -project iosApp/PocketTavern.xcodeproj -scheme UITests -destination "id=$UDID" \
+            -derivedDataPath build/xcode test-without-building 2>&1 | tail -150 | tee test.log
+          grep -q 'TEST EXECUTE SUCCEEDED' test.log
+      - name: Crash reports
+        if: failure()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/PocketTavern*; do [ -f "$f" ] && head -c 12000 "$f"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simulator-pictures, path: ios/shots }
